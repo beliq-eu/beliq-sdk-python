@@ -14,10 +14,13 @@ from types import MappingProxyType
 
 DEFAULT_BASE_URL = "https://api.beliq.eu"
 
-# Per-attempt deadline. Sits above the API's own worst case so the server is
-# always the one to answer. The former 30s default sat *below* beliq's measured
-# p95 for a document request, so the client aborted work the server went on to
-# finish, leaving the caller unable to tell whether the document was produced.
+# Per-attempt deadline. It sits above one engine run on the API (75s), so a slow
+# document gets its answer. It sits below the longest one API attempt can take
+# when it also waits for an engine slot (up to 100s, 110s for a generated PDF).
+# A client that gives up first cannot tell whether the document was produced.
+# Sending the identical request again within 15 minutes is not charged again, up
+# to 10 repeats. The former 30s default sat below beliq's measured p95 for a
+# document request.
 DEFAULT_TIMEOUT_SECONDS = 90.0
 
 # Extra attempts after the first for the failures retried by count: a 429 other
