@@ -1,6 +1,6 @@
 # beliq
 
-beliq is the platform for European e-invoicing: one API to generate, validate, convert and parse e-invoices, with the rule pack, version and check depth on its verdicts.
+beliq is the platform for European e-invoicing: one API to generate, validate, parse, convert and deliver (in development) e-invoices. Each format is checked against the highest standard that exists for it, and its verdicts say which: rule pack, version and check depth.
 
 Official Python SDK for the [beliq](https://beliq.eu) API: generate, validate, parse and convert EU e-invoices (XRechnung, ZUGFeRD, Factur-X, Peppol BIS) from Python.
 

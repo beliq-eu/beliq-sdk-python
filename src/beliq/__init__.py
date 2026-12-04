@@ -1,11 +1,12 @@
 """Official beliq SDK for Python.
 
 beliq is the platform for European e-invoicing: one API to generate, validate,
-convert and parse e-invoices, with the rule pack, version and check depth on
-its verdicts. Delivery through beliq is in development; until it is available,
-transmission (Peppol, plateforme agréée, SDI) and tax-authority reporting stay
-with your access point. Archiving stays with you, and beliq does not operate
-KSeF submission.
+parse, convert and deliver (in development) e-invoices. Each format is checked
+against the highest standard that exists for it, and its verdicts say which:
+rule pack, version and check depth. Delivery through beliq is in development;
+until it is available, transmission (Peppol, plateforme agréée, SDI) and
+tax-authority reporting stay with your access point. Archiving stays with you,
+and beliq does not operate KSeF submission.
 """
 
 from __future__ import annotations
