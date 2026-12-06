@@ -3,7 +3,7 @@
   "info": {
     "title": "beliq API",
     "description": "beliq is the platform for European e-invoicing: one API to generate, validate, parse, convert and deliver (in development) e-invoices. Each format is checked against the highest standard that exists for it, and its verdicts say which: rule pack, version and check depth. Delivery through beliq is in development; until it is available, transmission (Peppol, plateforme agréée, SDI) and tax-authority reporting stay with your access point. Archiving stays with you, and beliq does not operate KSeF submission.",
-    "version": "0.32.1"
+    "version": "0.34.0"
   },
   "components": {
     "securitySchemes": {
@@ -251,7 +251,7 @@
           },
           "subLines": {
             "maxItems": 200,
-            "description": "Lines nested under this line, at most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent.",
+            "description": "Lines nested under this line. Every standard refuses them with 400 `VALIDATION_ERROR` naming the line: no format Beliq builds writes a sub-line, so send the parts as lines of their own. At most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/InvoiceLine"
@@ -2896,8 +2896,6 @@
                             "additionalProperties": false,
                             "type": "object",
                             "required": [
-                              "city",
-                              "postalCode",
                               "countryCode"
                             ],
                             "properties": {
@@ -3007,8 +3005,6 @@
                             "additionalProperties": false,
                             "type": "object",
                             "required": [
-                              "city",
-                              "postalCode",
                               "countryCode"
                             ],
                             "properties": {
@@ -3408,7 +3404,7 @@
                             },
                             "subLines": {
                               "maxItems": 200,
-                              "description": "Lines nested under this line, at most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent.",
+                              "description": "Lines nested under this line. Every standard refuses them with 400 `VALIDATION_ERROR` naming the line: no format Beliq builds writes a sub-line, so send the parts as lines of their own. At most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent.",
                               "type": "array",
                               "items": {
                                 "$ref": "#/components/schemas/InvoiceLine"
@@ -4145,6 +4141,21 @@
                                     ]
                                   }
                                 ]
+                              },
+                              "givenName": {
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "firstSurname": {
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "secondSurname": {
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "type": "string"
                               }
                             }
                           },
@@ -4189,6 +4200,21 @@
                                     ]
                                   }
                                 ]
+                              },
+                              "givenName": {
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "firstSurname": {
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "secondSurname": {
+                                "minLength": 1,
+                                "maxLength": 40,
+                                "type": "string"
                               }
                             }
                           }
@@ -4819,6 +4845,47 @@
                                   "message": {
                                     "maxLength": 2000,
                                     "type": "string"
+                                  },
+                                  "hint": {
+                                    "description": "Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it.",
+                                    "type": "object",
+                                    "required": [
+                                      "value",
+                                      "candidates",
+                                      "text"
+                                    ],
+                                    "properties": {
+                                      "value": {
+                                        "description": "The value the rule rejected, as it stands in the document.",
+                                        "type": "string"
+                                      },
+                                      "candidates": {
+                                        "description": "The codes Beliq suggests for the value. Each code is on the rule's code list.",
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "required": [
+                                            "code",
+                                            "name"
+                                          ],
+                                          "properties": {
+                                            "code": {
+                                              "maxLength": 10,
+                                              "type": "string"
+                                            },
+                                            "name": {
+                                              "maxLength": 100,
+                                              "description": "The code's name in the published code list, e.g. `square metre` for `MTK`.",
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "text": {
+                                        "description": "English text for a person: the value, and the suggested codes with their names.",
+                                        "type": "string"
+                                      }
+                                    }
                                   }
                                 }
                               }
@@ -4872,6 +4939,47 @@
                                   "message": {
                                     "maxLength": 2000,
                                     "type": "string"
+                                  },
+                                  "hint": {
+                                    "description": "Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it.",
+                                    "type": "object",
+                                    "required": [
+                                      "value",
+                                      "candidates",
+                                      "text"
+                                    ],
+                                    "properties": {
+                                      "value": {
+                                        "description": "The value the rule rejected, as it stands in the document.",
+                                        "type": "string"
+                                      },
+                                      "candidates": {
+                                        "description": "The codes Beliq suggests for the value. Each code is on the rule's code list.",
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "required": [
+                                            "code",
+                                            "name"
+                                          ],
+                                          "properties": {
+                                            "code": {
+                                              "maxLength": 10,
+                                              "type": "string"
+                                            },
+                                            "name": {
+                                              "maxLength": 100,
+                                              "description": "The code's name in the published code list, e.g. `square metre` for `MTK`.",
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "text": {
+                                        "description": "English text for a person: the value, and the suggested codes with their names.",
+                                        "type": "string"
+                                      }
+                                    }
                                   }
                                 }
                               }
@@ -9164,6 +9272,47 @@
                               "message": {
                                 "maxLength": 2000,
                                 "type": "string"
+                              },
+                              "hint": {
+                                "description": "Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it.",
+                                "type": "object",
+                                "required": [
+                                  "value",
+                                  "candidates",
+                                  "text"
+                                ],
+                                "properties": {
+                                  "value": {
+                                    "description": "The value the rule rejected, as it stands in the document.",
+                                    "type": "string"
+                                  },
+                                  "candidates": {
+                                    "description": "The codes Beliq suggests for the value. Each code is on the rule's code list.",
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "required": [
+                                        "code",
+                                        "name"
+                                      ],
+                                      "properties": {
+                                        "code": {
+                                          "maxLength": 10,
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "maxLength": 100,
+                                          "description": "The code's name in the published code list, e.g. `square metre` for `MTK`.",
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "text": {
+                                    "description": "English text for a person: the value, and the suggested codes with their names.",
+                                    "type": "string"
+                                  }
+                                }
                               }
                             }
                           }
@@ -9217,6 +9366,47 @@
                               "message": {
                                 "maxLength": 2000,
                                 "type": "string"
+                              },
+                              "hint": {
+                                "description": "Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it.",
+                                "type": "object",
+                                "required": [
+                                  "value",
+                                  "candidates",
+                                  "text"
+                                ],
+                                "properties": {
+                                  "value": {
+                                    "description": "The value the rule rejected, as it stands in the document.",
+                                    "type": "string"
+                                  },
+                                  "candidates": {
+                                    "description": "The codes Beliq suggests for the value. Each code is on the rule's code list.",
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "required": [
+                                        "code",
+                                        "name"
+                                      ],
+                                      "properties": {
+                                        "code": {
+                                          "maxLength": 10,
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "maxLength": 100,
+                                          "description": "The code's name in the published code list, e.g. `square metre` for `MTK`.",
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "text": {
+                                    "description": "English text for a person: the value, and the suggested codes with their names.",
+                                    "type": "string"
+                                  }
+                                }
                               }
                             }
                           }

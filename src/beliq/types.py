@@ -125,11 +125,34 @@ class AccountInfo(_Model):
     deliveries: Deliveries | None = None
 
 
+class ValidationHintCandidate(_Model):
+    code: str
+    #: The code's name in the published code list, e.g. ``square metre`` for ``MTK``.
+    name: str
+
+
+class ValidationHint(_Model):
+    """Codes beliq suggests for a rejected value it recognises.
+
+    Set on a BR-CL-23 finding whose unit code is a German short form such as
+    ``m2``. The mapping is beliq's reading of trade usage, not an official one,
+    and beliq never changes the invoice: pick a code and send it.
+    """
+
+    #: The value the rule rejected, as it stands in the document.
+    value: str
+    #: Every candidate is on the rule's code list.
+    candidates: list[ValidationHintCandidate]
+    #: English text for a person: the value, and the suggested codes with their names.
+    text: str
+
+
 class ValidationIssue(_Model):
     rule_id: str
     severity: str
     location: str | None = None
     message: str
+    hint: ValidationHint | None = None
 
 
 class RulesetArtifact(_Model):

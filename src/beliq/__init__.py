@@ -48,6 +48,8 @@ from .types import (
     Plan,
     Quota,
     RulesetArtifact,
+    ValidationHint,
+    ValidationHintCandidate,
     ValidationIssue,
     ValidationResult,
 )
@@ -78,6 +80,8 @@ __all__ = [
     "Plan",
     "Quota",
     "RulesetArtifact",
+    "ValidationHint",
+    "ValidationHintCandidate",
     "ValidationIssue",
     "ValidationResult",
     "API_ERROR_CODES",

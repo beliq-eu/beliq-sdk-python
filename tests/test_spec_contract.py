@@ -26,7 +26,16 @@ from beliq.constants import (
     QUOTA_EXHAUSTED_CODES,
     VALIDATE_FORMATS_LEFT_OUT,
 )
-from beliq.types import AccountInfo, DocumentAllowanceCharge, LineAllowanceCharge, PdfInput, ValidationResult
+from beliq.types import (
+    AccountInfo,
+    DocumentAllowanceCharge,
+    LineAllowanceCharge,
+    PdfInput,
+    ValidationHint,
+    ValidationHintCandidate,
+    ValidationIssue,
+    ValidationResult,
+)
 
 
 def _enum_values(schema: dict) -> set[str]:
@@ -241,6 +250,21 @@ def test_pdf_input_declares_every_field_the_spec_returns():
     item = validate_data_props()["pdfInput"]
     assert _wire_names(PdfInput) == set(item["properties"])
     assert _wire_names(PdfInput, required_only=True) == set(item["required"])
+
+
+@pytest.mark.parametrize("key", ["errors", "warnings"])
+def test_validation_issue_and_its_hint_declare_every_field_the_spec_returns(key):
+    item = validate_data_props()[key]["items"]
+    assert _wire_names(ValidationIssue) == set(item["properties"])
+    assert _wire_names(ValidationIssue, required_only=True) == set(item["required"])
+
+    hint = item["properties"]["hint"]
+    assert _wire_names(ValidationHint) == set(hint["properties"])
+    assert _wire_names(ValidationHint, required_only=True) == set(hint["required"])
+
+    candidate = hint["properties"]["candidates"]["items"]
+    assert _wire_names(ValidationHintCandidate) == set(candidate["properties"])
+    assert _wire_names(ValidationHintCandidate, required_only=True) == set(candidate["required"])
 
 
 def _assert_model_matches(model: type, item: dict, label: str) -> None:

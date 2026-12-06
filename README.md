@@ -68,8 +68,9 @@ print(generated.xml, generated.meta.schematron_version)
 # Validate any document against the rule packs and schemas pinned for its format.
 result = beliq.validate(generated.xml, format="auto")
 if not result.valid:
+    # `hint` is set when beliq recognises the rejected value, e.g. the unit short form `m2` on BR-CL-23.
     for issue in result.errors:
-        print(issue.rule_id, issue.message)
+        print(issue.rule_id, issue.message, issue.hint.text if issue.hint else "")
 ```
 
 ## Authentication
