@@ -175,6 +175,34 @@ def test_validate_request_and_parse():
 
 
 @respx.mock
+def test_validate_types_a_finding_hint():
+    body = json.loads(fixture("validate-invalid.json"))
+    body["data"]["warnings"].append(
+        {
+            "ruleId": "BR-CL-23",
+            "severity": "warning",
+            "message": "[BR-CL-23]-Unit code MUST be coded according to the UN/ECE Recommendation 20"
+            " with Rec 21 extension",
+            "hint": {
+                "value": "m2",
+                "candidates": [{"code": "MTK", "name": "square metre"}],
+                "text": 'The unit code "m2" is not on the UN/ECE Recommendation 20 and 21 code list. '
+                'Suggested code for the German short form "m2": MTK (square metre).',
+            },
+        }
+    )
+    respx.post("https://api.beliq.eu/v1/validate").mock(return_value=httpx.Response(200, json=body))
+    with Beliq("blq_test") as beliq:
+        result = beliq.validate("<Invoice/>", format="ubl")
+    assert result.errors[0].hint is None
+    hint = result.warnings[-1].hint
+    assert hint is not None
+    assert hint.value == "m2"
+    assert [(c.code, c.name) for c in hint.candidates] == [("MTK", "square metre")]
+    assert hint.text.endswith("MTK (square metre).")
+
+
+@respx.mock
 def test_bearer_auth_and_bool_query():
     route = respx.post("https://api.beliq.eu/v1/validate").mock(
         return_value=httpx.Response(200, text=fixture("validate-invalid.json"))
