@@ -3,7 +3,7 @@
   "info": {
     "title": "beliq API",
     "description": "beliq is the platform for European e-invoicing: one API to generate, validate, parse, convert and deliver (in development) e-invoices. Each format is checked against the highest standard that exists for it, and its verdicts say which: rule pack, version and check depth. Delivery through beliq is in development; until it is available, transmission (Peppol, plateforme agréée, SDI) and tax-authority reporting stay with your access point. Archiving stays with you, and beliq does not operate KSeF submission.",
-    "version": "0.34.0"
+    "version": "0.35.0"
   },
   "components": {
     "securitySchemes": {
@@ -3959,7 +3959,85 @@
                           {
                             "type": "string",
                             "enum": [
-                              "S8"
+                              "B1"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S1"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "M1"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "B2"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S2"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "M2"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S3"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "B4"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S4"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "M4"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S5"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S6"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "B7"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S7"
                             ]
                           },
                           {
@@ -3971,7 +4049,31 @@
                           {
                             "type": "string",
                             "enum": [
+                              "S8"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
                               "M8"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "B9"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "S9"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "M9"
                             ]
                           }
                         ]
