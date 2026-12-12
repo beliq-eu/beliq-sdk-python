@@ -3,7 +3,7 @@
   "info": {
     "title": "beliq API",
     "description": "beliq is the platform for European e-invoicing: one API to generate, validate, parse, convert and deliver (in development) e-invoices. Each format is checked against the highest standard that exists for it, and its verdicts say which: rule pack, version and check depth. Delivery through beliq is in development; until it is available, transmission (Peppol, plateforme agréée, SDI) and tax-authority reporting stay with your access point. Archiving stays with you, and beliq does not operate KSeF submission.",
-    "version": "0.35.0"
+    "version": "0.36.0"
   },
   "components": {
     "securitySchemes": {
@@ -31,6 +31,11 @@
           "vatCategoryCode"
         ],
         "properties": {
+          "id": {
+            "minLength": 1,
+            "maxLength": 50,
+            "type": "string"
+          },
           "description": {
             "minLength": 1,
             "maxLength": 1000,
@@ -3184,6 +3189,11 @@
                             "vatCategoryCode"
                           ],
                           "properties": {
+                            "id": {
+                              "minLength": 1,
+                              "maxLength": 50,
+                              "type": "string"
+                            },
                             "description": {
                               "minLength": 1,
                               "maxLength": 1000,
