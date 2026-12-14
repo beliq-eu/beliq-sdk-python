@@ -22,15 +22,22 @@ read; it does not gate the caller.
   - `API_ERROR_CODES` gains `API_KEY_KIND_MISMATCH` (403), sent for a key of
     the wrong kind for the route, and `KEY_MANAGED_IN_DASHBOARD` (403), sent
     on the Management routes. Neither is retried.
+  - `ParseResult` gains `pdf_input`, the `PdfInput` that `ValidationResult`
+    already carries: on a PDF, which embedded file was read, and that the PDF
+    around it was not checked. The API has sent it since document `0.31.0`;
+    until this release it reached a caller only as an untyped extra field.
   - A finding in `errors` or `warnings` can carry `hint`, a `ValidationHint`:
     the rejected value, the codes beliq suggests for it, and a sentence for a
     person.
   - The invoice fields the API takes grew: lines take an optional `id`
     (BT-126); lines and tax summary rows take an optional `italy.natura`;
+    `italy.codiceDestinatario` accepts upper-case letters and digits only;
     `businessProcessId` (BT-23) takes the twenty codes of AFNOR XP Z12-012;
     seller and buyer `city` and `postalCode` are optional; `spain.seller` and
     `spain.buyer` take `givenName`, `firstSurname` and `secondSurname`.
-    `Invoice` is a `dict`, so these needed no change here.
+    `Invoice` is a `dict`, so these needed no change here. The
+    `codiceDestinatario` change narrows what the API accepts: a lower-case
+    code that it took before is now refused.
   - The document describes the Management routes (`/v1/org`, `/v1/setup`,
     `/v1/api-keys`), which take an admin key. The client has no method for
     them.

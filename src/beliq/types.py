@@ -182,10 +182,10 @@ class LostElementsTruncated(_Model):
 
 
 class PdfInput(_Model):
-    """Which embedded file of a PDF a validation result is about.
+    """Which embedded file of a PDF a validation or parse result is about.
 
-    The API sets it only when the document sent to ``validate`` was a PDF. The
-    verdict is about the embedded XML: nothing checked the PDF around it.
+    The API sets it only when the document sent to ``validate`` or ``parse`` was
+    a PDF. The answer is about the embedded XML: nothing checked the PDF around it.
     """
 
     #: Always ``False``. Not the PDF/A conformance, not the XMP metadata and
@@ -318,6 +318,8 @@ class ParseResult(_Model):
     #: document, and ``PARSE_NOT_RETURNED`` warnings say what the document holds
     #: beyond it.
     warnings: list[ParseWarning] = Field(default_factory=list)
+    #: Present only when the document sent was a PDF: which embedded file was read.
+    pdf_input: PdfInput | None = None
 
 
 @dataclass
