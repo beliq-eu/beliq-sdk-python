@@ -301,8 +301,8 @@ class ParseResult(_Model):
     #: BT-24 as the document carries it.
     profile_urn: str | None = None
     #: BT-23 as the document carries it. Not the ``businessProcessId`` of a
-    #: generate() invoice, which is an input limited to the three French Flux 2
-    #: codes.
+    #: generate() invoice, an input whose values the vendored ``openapi.json``
+    #: lists under ``invoice.businessProcessId``.
     business_process_id: str | None = None
     #: True when BT-23 is one of the French cadre de facturation codes, or BT-24
     #: is the EXTENDED-CTC-FR URN. ``None`` otherwise.
