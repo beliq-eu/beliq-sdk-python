@@ -30,6 +30,7 @@ from beliq.types import (
     AccountInfo,
     DocumentAllowanceCharge,
     LineAllowanceCharge,
+    ParseResult,
     PdfInput,
     ValidationHint,
     ValidationHintCandidate,
@@ -248,6 +249,15 @@ def test_every_validation_result_field_is_one_the_spec_returns():
 
 def test_pdf_input_declares_every_field_the_spec_returns():
     item = validate_data_props()["pdfInput"]
+    assert _wire_names(PdfInput) == set(item["properties"])
+    assert _wire_names(PdfInput, required_only=True) == set(item["required"])
+
+
+def test_parse_result_declares_every_field_the_spec_returns():
+    # ParseResult is hand-written; pdfInput reached the spec in 0.31.0 and no
+    # field of this model until 0.7.5.
+    assert _wire_names(ParseResult) == set(_parse_data_schema()["properties"])
+    item = _parse_data_schema()["properties"]["pdfInput"]
     assert _wire_names(PdfInput) == set(item["properties"])
     assert _wire_names(PdfInput, required_only=True) == set(item["required"])
 

@@ -9,6 +9,41 @@ accepts needs no SDK release to be usable. A spec sync listed below moves the
 vendored `openapi.json`, which is what the contract tests and the drift check
 read; it does not gate the caller.
 
+## 0.7.5 - 2026-12-14
+
+- `Beliq` and `AsyncBeliq` refuse an admin API key (`blq_admin_`) when they
+  are constructed, with a `ValueError` that names the Management routes and
+  asks for a data key (`blq_live_` or `blq_test_`). The API takes an admin key
+  on its Management routes only, which this client does not call, and refuses
+  it on every route the client does call, so the refusal takes away nothing
+  that worked. Before, the client took an admin key as a live data key.
+- The vendored `openapi.json` is document `0.37.0` of the API, up from
+  `0.30.0`. What changed for this client:
+  - `API_ERROR_CODES` gains `API_KEY_KIND_MISMATCH` (403), sent for a key of
+    the wrong kind for the route, and `KEY_MANAGED_IN_DASHBOARD` (403), sent
+    on the Management routes. Neither is retried.
+  - `ParseResult` gains `pdf_input`, the `PdfInput` that `ValidationResult`
+    already carries: on a PDF, which embedded file was read, and that the PDF
+    around it was not checked. The API has sent it since document `0.31.0`;
+    until this release it reached a caller only as an untyped extra field.
+  - A finding in `errors` or `warnings` can carry `hint`, a `ValidationHint`:
+    the rejected value, the codes beliq suggests for it, and a sentence for a
+    person.
+  - The invoice fields the API takes grew: lines take an optional `id`
+    (BT-126); lines and tax summary rows take an optional `italy.natura`;
+    `italy.codiceDestinatario` accepts upper-case letters and digits only;
+    `businessProcessId` (BT-23) takes the twenty codes of AFNOR XP Z12-012;
+    seller and buyer `city` and `postalCode` are optional; `spain.seller` and
+    `spain.buyer` take `givenName`, `firstSurname` and `secondSurname`.
+    `Invoice` is a `dict`, so these needed no change here. The
+    `codiceDestinatario` change narrows what the API accepts: a lower-case
+    code that it took before is now refused.
+  - The document describes the Management routes (`/v1/org`, `/v1/setup`,
+    `/v1/api-keys`), which take an admin key. The client has no method for
+    them.
+- The timeout comments say where the 90 s default sits against the API's own
+  times. The default did not change.
+
 ## 0.7.4 - 2026-11-17
 
 - The vendored `openapi.json` is document `0.30.0` of the API, up from

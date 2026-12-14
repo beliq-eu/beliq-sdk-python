@@ -317,6 +317,15 @@ def test_livemode_from_key_prefix():
     assert Beliq("blq_legacykey").livemode is True
 
 
+@pytest.mark.parametrize("client_class", [Beliq, AsyncBeliq])
+def test_refuses_an_admin_key_at_construction(client_class):
+    with pytest.raises(ValueError, match=r"admin API key \(blq_admin_\).*Management routes only.*data API key"):
+        client_class("blq_admin_abc")
+    # The kind is the prefix up to its underscore: a data key whose secret merely
+    # contains the letters is not refused.
+    assert client_class("blq_live_admin_abc").livemode is True
+
+
 @respx.mock
 def test_generate_seal_returns_sha256_and_validation():
     xml_doc = "<?xml version='1.0'?><rsm:CrossIndustryInvoice/>"

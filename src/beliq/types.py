@@ -182,10 +182,10 @@ class LostElementsTruncated(_Model):
 
 
 class PdfInput(_Model):
-    """Which embedded file of a PDF a validation result is about.
+    """Which embedded file of a PDF a validation or parse result is about.
 
-    The API sets it only when the document sent to ``validate`` was a PDF. The
-    verdict is about the embedded XML: nothing checked the PDF around it.
+    The API sets it only when the document sent to ``validate`` or ``parse`` was
+    a PDF. The answer is about the embedded XML: nothing checked the PDF around it.
     """
 
     #: Always ``False``. Not the PDF/A conformance, not the XMP metadata and
@@ -301,8 +301,8 @@ class ParseResult(_Model):
     #: BT-24 as the document carries it.
     profile_urn: str | None = None
     #: BT-23 as the document carries it. Not the ``businessProcessId`` of a
-    #: generate() invoice, which is an input limited to the three French Flux 2
-    #: codes.
+    #: generate() invoice, an input whose values the vendored ``openapi.json``
+    #: lists under ``invoice.businessProcessId``.
     business_process_id: str | None = None
     #: True when BT-23 is one of the French cadre de facturation codes, or BT-24
     #: is the EXTENDED-CTC-FR URN. ``None`` otherwise.
@@ -318,6 +318,8 @@ class ParseResult(_Model):
     #: document, and ``PARSE_NOT_RETURNED`` warnings say what the document holds
     #: beyond it.
     warnings: list[ParseWarning] = Field(default_factory=list)
+    #: Present only when the document sent was a PDF: which embedded file was read.
+    pdf_input: PdfInput | None = None
 
 
 @dataclass
