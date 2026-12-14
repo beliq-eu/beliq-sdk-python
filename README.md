@@ -298,6 +298,8 @@ beliq.livemode  # False for a sandbox key, True for a live key
 
 Each `generate` / `convert` response also carries the authoritative mode from the server as `meta.livemode`.
 
+An admin key (`blq_admin_`) is refused with a `ValueError` when the client is constructed: the API takes it on its [Management routes](https://docs.beliq.eu/api-reference/management/) only, which this client does not call.
+
 ## Generate presets
 
 `LIVE_GENERATE_PRESETS` is the curated set of public generate targets (matching beliq.eu's own generator). NLCIUS is a Peppol BIS profile rather than a standalone standard, so it is reachable here:

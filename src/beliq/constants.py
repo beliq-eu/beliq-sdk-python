@@ -80,6 +80,13 @@ API_ERROR_CODES: tuple[str, ...] = (
     # without the capability the route needs. Distinct from INVALID_API_KEY
     # because the remedy is an owner or admin changing a role, not a new key.
     "INSUFFICIENT_ROLE",
+    # 403: the key verified but is of the other kind than the route takes, such as
+    # an admin key on a document route. This client refuses an admin key before
+    # any request, so it sees this code only if the API changes what a key reaches.
+    "API_KEY_KIND_MISMATCH",
+    # 403 on the Management routes, which this client does not call: the key to
+    # revoke is managed in the dashboard.
+    "KEY_MANAGED_IN_DASHBOARD",
     "QUOTA_EXCEEDED",
     # 429: the org went past its included quota up to its extra-document cap, or
     # to the ceiling of a multiple of that quota. Not retried, like QUOTA_EXCEEDED:

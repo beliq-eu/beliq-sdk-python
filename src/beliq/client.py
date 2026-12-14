@@ -52,6 +52,23 @@ from .types import (
 # blq_test_ marks a sandbox key; the server derives livemode from this exact prefix.
 TEST_KEY_PREFIX = "blq_test_"
 
+# blq_admin_ marks an admin key. The API takes it on its Management routes only and
+# answers 403 API_KEY_KIND_MISMATCH on every route this client calls.
+ADMIN_KEY_PREFIX = "blq_admin_"
+
+ADMIN_KEY_REFUSED = (
+    "beliq: this is an admin API key (blq_admin_). The API takes it on the Management routes only "
+    "(https://docs.beliq.eu/api-reference/management/), which this client does not call. "
+    "Pass a data API key (blq_live_ or blq_test_)."
+)
+
+
+def _check_api_key(api_key: str) -> None:
+    if not api_key:
+        raise ValueError("beliq: api_key is required")
+    if api_key.startswith(ADMIN_KEY_PREFIX):
+        raise ValueError(ADMIN_KEY_REFUSED)
+
 
 # How a failure is retried.
 #
@@ -351,12 +368,12 @@ class Beliq:
         max_retries: int | None = None,
         retry_budget: float = DEFAULT_RETRY_BUDGET_SECONDS,
     ) -> None:
-        if not api_key:
-            raise ValueError("beliq: api_key is required")
+        _check_api_key(api_key)
         self._api_key = api_key
         # True for a live key, False for a blq_test_ sandbox key, derived from the
-        # prefix (the same rule the server applies). Available before any request;
-        # the per-response x-beliq-livemode header is on generate/convert meta.
+        # prefix as the server derives it for a data key: every data key but a
+        # blq_test_ one is live, a legacy blq_ key included. Available before any
+        # request; the per-response x-beliq-livemode header is on generate/convert meta.
         self.livemode = not api_key.startswith(TEST_KEY_PREFIX)
         self._base_url = base_url.rstrip("/")
         self._auth = auth
@@ -507,12 +524,12 @@ class AsyncBeliq:
         max_retries: int | None = None,
         retry_budget: float = DEFAULT_RETRY_BUDGET_SECONDS,
     ) -> None:
-        if not api_key:
-            raise ValueError("beliq: api_key is required")
+        _check_api_key(api_key)
         self._api_key = api_key
         # True for a live key, False for a blq_test_ sandbox key, derived from the
-        # prefix (the same rule the server applies). Available before any request;
-        # the per-response x-beliq-livemode header is on generate/convert meta.
+        # prefix as the server derives it for a data key: every data key but a
+        # blq_test_ one is live, a legacy blq_ key included. Available before any
+        # request; the per-response x-beliq-livemode header is on generate/convert meta.
         self.livemode = not api_key.startswith(TEST_KEY_PREFIX)
         self._base_url = base_url.rstrip("/")
         self._auth = auth
