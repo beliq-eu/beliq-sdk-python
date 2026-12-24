@@ -334,7 +334,6 @@ def test_generate_seal_returns_sha256_and_validation():
     envelope = {
         "success": True,
         "data": {
-            "invoiceId": "",
             "format": "cii",
             "standard": "xrechnung",
             "profile": "xrechnung",

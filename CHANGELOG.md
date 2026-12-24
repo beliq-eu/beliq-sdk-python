@@ -9,6 +9,23 @@ accepts needs no SDK release to be usable. A spec sync listed below moves the
 vendored `openapi.json`, which is what the contract tests and the drift check
 read; it does not gate the caller.
 
+## 0.7.6 - unreleased
+
+- The vendored `openapi.json` is document `0.39.0` of the API, up from
+  `0.37.0`. What changed for this client:
+  - The `data` of `POST /v1/generate`'s JSON answer has no `invoiceId`. The
+    API stopped sending it on 2026-12-23. It was an empty string on every
+    answer and named nothing. `generate()` never read it, so `GenerateResult`
+    does not change.
+  - `invoice.seller` and `invoice.buyer` take an optional
+    `registrationSchemeId`, the scheme of `registrationId` (BT-30-1 and
+    BT-47-1), 1 to 10 characters. `Invoice` is `dict[str, Any]`, so a caller
+    could already send the key.
+  - The description of `POST /v1/convert` says that a conversion from CII to
+    UBL or from UBL to CII is compared with its source term by term, and that
+    a term the output loses or adds is a 422 `CONVERSION_LOSSY_FAILCLOSED`,
+    a code the spec already listed. No method changes.
+
 ## 0.7.5 - 2026-12-14
 
 - `Beliq` and `AsyncBeliq` refuse an admin API key (`blq_admin_`) when they
