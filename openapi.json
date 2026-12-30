@@ -4933,7 +4933,7 @@
                               ],
                               "properties": {
                                 "containerChecked": {
-                                  "description": "Always `false`. Nothing checked the PDF itself: not its PDF/A conformance, not its XMP metadata, not how the invoice file is attached. The answer is about the embedded XML only.",
+                                  "description": "Always `false`. Nothing checked the PDF itself: not its PDF/A conformance, not its XMP metadata, not how the invoice file is attached (`AFRelationship`). The answer is about the embedded XML only.",
                                   "type": "boolean",
                                   "enum": [
                                     false
@@ -4945,7 +4945,7 @@
                                   "type": "string"
                                 },
                                 "attachmentFoundBy": {
-                                  "description": "How that file was picked. The steps are tried in this order. The two name steps read only their first file: a file with no stream hands over to the next step, and one that does not decode refuses the request. `associated-file`: the first entry of the catalog's `/AF` array under a known invoice attachment name. `embedded-file`: the first entry of the `/EmbeddedFiles` name tree under such a name. `xml-content`: the first `*.xml` file whose content starts like an invoice, whatever its name.",
+                                  "description": "How that file was picked. Before any step, a PDF from which PDF readers could take different invoices is refused: one with more than one different file under a name some reader takes as the invoice (the known names, `order-x.xml` and `cida.xml`), or such a file stored where only some readers look, or embedded files listed in a tree deeper than 100 levels or in a stream where a dictionary belongs. The steps are tried in this order. The two name steps read only their first file: a file with no stream hands over to the next step, and one that does not decode refuses the request. `associated-file`: the first entry of the catalog's `/AF` array under a known invoice attachment name. `embedded-file`: the first entry of the `/EmbeddedFiles` name tree under such a name. `xml-content`: the first `*.xml` file whose content starts like an invoice, whatever its name, unless Mustang takes another file of the PDF as the invoice by its name, which refuses the request.",
                                   "anyOf": [
                                     {
                                       "type": "string",
@@ -4969,7 +4969,7 @@
                                 },
                                 "attachmentCandidates": {
                                   "minimum": 1,
-                                  "description": "How many embedded files the step in `attachmentFoundBy` accepts, the one that was read included. Above 1, the PDF holds another file that could be taken for the invoice, and nothing compared the two.",
+                                  "description": "For the two name steps, how many streams the PDF's one invoice file is read from: 1, or more when another file specification under a name that counts (a known name, `order-x.xml` or `cida.xml`) holds a copy with the same bytes in a stream of its own. A PDF with two different invoice files is refused. For `xml-content`, how many `*.xml` files start like an invoice, the one that was read included; above 1, the PDF holds another file that could be taken for the invoice, and nothing compared the two.",
                                   "type": "integer"
                                 }
                               }
@@ -9480,7 +9480,7 @@
                           ],
                           "properties": {
                             "containerChecked": {
-                              "description": "Always `false`. Nothing checked the PDF itself: not its PDF/A conformance, not its XMP metadata, not how the invoice file is attached. The answer is about the embedded XML only.",
+                              "description": "Always `false`. Nothing checked the PDF itself: not its PDF/A conformance, not its XMP metadata, not how the invoice file is attached (`AFRelationship`). The answer is about the embedded XML only.",
                               "type": "boolean",
                               "enum": [
                                 false
@@ -9492,7 +9492,7 @@
                               "type": "string"
                             },
                             "attachmentFoundBy": {
-                              "description": "How that file was picked. The steps are tried in this order. The two name steps read only their first file: a file with no stream hands over to the next step, and one that does not decode refuses the request. `associated-file`: the first entry of the catalog's `/AF` array under a known invoice attachment name. `embedded-file`: the first entry of the `/EmbeddedFiles` name tree under such a name. `xml-content`: the first `*.xml` file whose content starts like an invoice, whatever its name.",
+                              "description": "How that file was picked. Before any step, a PDF from which PDF readers could take different invoices is refused: one with more than one different file under a name some reader takes as the invoice (the known names, `order-x.xml` and `cida.xml`), or such a file stored where only some readers look, or embedded files listed in a tree deeper than 100 levels or in a stream where a dictionary belongs. The steps are tried in this order. The two name steps read only their first file: a file with no stream hands over to the next step, and one that does not decode refuses the request. `associated-file`: the first entry of the catalog's `/AF` array under a known invoice attachment name. `embedded-file`: the first entry of the `/EmbeddedFiles` name tree under such a name. `xml-content`: the first `*.xml` file whose content starts like an invoice, whatever its name, unless Mustang takes another file of the PDF as the invoice by its name, which refuses the request.",
                               "anyOf": [
                                 {
                                   "type": "string",
@@ -9516,7 +9516,7 @@
                             },
                             "attachmentCandidates": {
                               "minimum": 1,
-                              "description": "How many embedded files the step in `attachmentFoundBy` accepts, the one that was read included. Above 1, the PDF holds another file that could be taken for the invoice, and nothing compared the two.",
+                              "description": "For the two name steps, how many streams the PDF's one invoice file is read from: 1, or more when another file specification under a name that counts (a known name, `order-x.xml` or `cida.xml`) holds a copy with the same bytes in a stream of its own. A PDF with two different invoice files is refused. For `xml-content`, how many `*.xml` files start like an invoice, the one that was read included; above 1, the PDF holds another file that could be taken for the invoice, and nothing compared the two.",
                               "type": "integer"
                             }
                           }
@@ -13606,7 +13606,7 @@
                           ],
                           "properties": {
                             "containerChecked": {
-                              "description": "Always `false`. Nothing checked the PDF itself: not its PDF/A conformance, not its XMP metadata, not how the invoice file is attached. The answer is about the embedded XML only.",
+                              "description": "Always `false`. Nothing checked the PDF itself: not its PDF/A conformance, not its XMP metadata, not how the invoice file is attached (`AFRelationship`). The answer is about the embedded XML only.",
                               "type": "boolean",
                               "enum": [
                                 false
@@ -13618,7 +13618,7 @@
                               "type": "string"
                             },
                             "attachmentFoundBy": {
-                              "description": "How that file was picked. The steps are tried in this order. The two name steps read only their first file: a file with no stream hands over to the next step, and one that does not decode refuses the request. `associated-file`: the first entry of the catalog's `/AF` array under a known invoice attachment name. `embedded-file`: the first entry of the `/EmbeddedFiles` name tree under such a name. `xml-content`: the first `*.xml` file whose content starts like an invoice, whatever its name.",
+                              "description": "How that file was picked. Before any step, a PDF from which PDF readers could take different invoices is refused: one with more than one different file under a name some reader takes as the invoice (the known names, `order-x.xml` and `cida.xml`), or such a file stored where only some readers look, or embedded files listed in a tree deeper than 100 levels or in a stream where a dictionary belongs. The steps are tried in this order. The two name steps read only their first file: a file with no stream hands over to the next step, and one that does not decode refuses the request. `associated-file`: the first entry of the catalog's `/AF` array under a known invoice attachment name. `embedded-file`: the first entry of the `/EmbeddedFiles` name tree under such a name. `xml-content`: the first `*.xml` file whose content starts like an invoice, whatever its name, unless Mustang takes another file of the PDF as the invoice by its name, which refuses the request.",
                               "anyOf": [
                                 {
                                   "type": "string",
@@ -13642,7 +13642,7 @@
                             },
                             "attachmentCandidates": {
                               "minimum": 1,
-                              "description": "How many embedded files the step in `attachmentFoundBy` accepts, the one that was read included. Above 1, the PDF holds another file that could be taken for the invoice, and nothing compared the two.",
+                              "description": "For the two name steps, how many streams the PDF's one invoice file is read from: 1, or more when another file specification under a name that counts (a known name, `order-x.xml` or `cida.xml`) holds a copy with the same bytes in a stream of its own. A PDF with two different invoice files is refused. For `xml-content`, how many `*.xml` files start like an invoice, the one that was read included; above 1, the PDF holds another file that could be taken for the invoice, and nothing compared the two.",
                               "type": "integer"
                             }
                           }
